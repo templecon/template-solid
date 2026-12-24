@@ -7,3 +7,17 @@ minimumReleaseAgeExclude:
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - "semver@6.3.1"
+# solid-devtools declares vite up to 7 and works with Vite 8; widen its peer
+# range until https://github.com/thetarnav/solid-devtools/issues/361 lands.
+overrides:
+  solid-devtools>vite:peer: "^2.2.3 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+# Held back on purpose; `pnpm up --latest` skips these.
+update:
+  ignoreDeps:
+    # Solid 2: @solidjs/testing-library has only a release candidate for it.
+    # Solid 2 also brings the official dev toolbar (@solidjs/start-devtools)
+    # through its Vite plugin, which replaces solid-devtools.
+    - solid-js
+    - "@solidjs/router"
+    # vite-plugin-solid's optional peer allows @testing-library/jest-dom up to 7.
+    - "@testing-library/jest-dom"
