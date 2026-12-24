@@ -1,6 +1,6 @@
 import createBase from "@concertypin/config/oxlint";
 import createFrontendOxlintConfig from "@concertypin/config/oxlint/frontend";
-import { defineConfig } from "oxlint";
+import { type OxlintConfig, defineConfig } from "oxlint";
 
 import solidConfig from "./scripts/linter/oxlint-solid.ts";
 
@@ -8,7 +8,9 @@ const frontend = createFrontendOxlintConfig({
     tailwind: { entryPoint: "src/index.css" },
 });
 
-export default defineConfig({
+// Annotate with the exported `OxlintConfig` type: the inferred type would reference
+// oxlint's unexported `OxlintPluginSettings`, which breaks declaration emit (TS4082).
+const config: OxlintConfig = defineConfig({
     env: {
         builtin: true,
     },
@@ -30,3 +32,5 @@ export default defineConfig({
     settings: frontend.settings,
     extends: [createBase(), frontend, solidConfig],
 });
+
+export default config;
