@@ -1,5 +1,7 @@
 Structure:
 
+- `lint-canary/` - Files that break lint rules on purpose. `lint:canary` fails when a linter stops reporting them. Do not fix them.
+
 tests/:
 
 - tests/browser/ : Contains integration tests that run in a DOM environment using jsdom and @solidjs/testing-library. They test SolidJS components with rendered output and user interactions.
