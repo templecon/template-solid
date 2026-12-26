@@ -26,7 +26,7 @@
     },
     "dependencies": {
         "@solidjs/router": "^1.0.3",
-        "solid-js": "^1.9.19"
+        "solid-js": "^1.9.21"
     },
     "devDependencies": {
         "@concertypin/config": "^0.5.1",
